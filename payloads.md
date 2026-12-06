@@ -301,6 +301,21 @@ sub = administrator
 
 ---
 
+### JWT authentication bypass via jwk header injection
+
+**Methodology:** The server trusts a public key embedded in the token's `jwk` header instead of only its own key. Generate an RSA key in JWT Editor, set `sub` to administrator, then use Attack > Embedded JWK to sign the token with your key and inject the matching public key in the `jwk` header.
+
+**Payload(s):**
+
+Payload claim:
+```
+sub = administrator
+```
+
+Non-code steps: JWT Editor > New RSA Key > Generate; in the JSON Web Token tab click Attack > Embedded JWK, select your key. (Manual alt: add `jwk` to the header and match the token's `kid` to the key's `kid`.)
+
+---
+
 ## CSRF
 
 ### CSRF where Referer validation depends on header being present
