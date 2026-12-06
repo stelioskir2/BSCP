@@ -153,3 +153,23 @@ x=
 ```
 
 ---
+
+## JWT attacks
+
+### JWT authentication bypass via kid header path traversal
+
+**Methodology:** The `kid` header points to the file used as the signing key. Generate a symmetric key with an empty `k` (base64 of a null byte), set `kid` to a path-traversal pointing at a predictable file like `/dev/null`, set `sub` to `administrator`, and sign with that key — the server reads `/dev/null` (empty) as the secret and the signature validates.
+
+**Payload(s):**
+
+`kid` header value (path traversal to predictable file):
+```
+../../../../../../../dev/null
+```
+
+Payload claim:
+```
+sub = administrator
+```
+
+---
