@@ -106,6 +106,17 @@ filename=/etc/passwd
 
 ---
 
+### File path traversal, validation of start of path
+
+**Methodology:** The app requires the path to start with the expected base directory, so prefix it and then traverse out.
+
+**Payload(s):**
+```
+/var/www/images/../../../etc/passwd
+```
+
+---
+
 ## DOM-based XSS
 
 ### DOM XSS using web messages
