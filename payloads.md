@@ -442,3 +442,23 @@ git log -p --all | grep -i "password\|secret\|api_key\|token"
 Then log in as administrator with the leaked password and delete carlos.
 
 ---
+
+## HTTP Host header attacks
+
+### Routing-based SSRF
+
+**Methodology:** The front-end routes requests based on the `Host` header, so a spoofed Host makes the middleware proxy to an arbitrary host. Brute-force the internal IP range in the Host header to find the admin host (302 to /admin), then craft the delete request manually (CSRF token + session cookie from the response).
+
+**Payload(s):**
+
+Intruder on Host header, numbers 0-255 on last octet:
+```
+Host: 192.168.0.§0§
+```
+
+Final delete request (grab fresh CSRF token + session cookie from the admin response, then change method to POST):
+```
+GET /admin/delete?csrf=QCT5OmPeAAPnyTKyETt29LszLL7CbPop&username=carlos
+```
+
+---
