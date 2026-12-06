@@ -224,6 +224,24 @@ carlos:26323c16d5f4dabff3bb136f2460a943
 
 ---
 
+### 2FA broken logic
+
+**Methodology:** The `verify` parameter in `POST /login2` controls which user's 2FA is checked and isn't tied to the session. Send `GET /login2` with `verify=carlos` to generate his 2FA code, log in with your own creds, then brute-force the `mfa-code` in Intruder with `verify=carlos`.
+
+**Payload(s):**
+
+Set in the login2 requests to target the victim:
+```
+verify=carlos
+```
+
+Intruder payload position (brute-force 4-digit code):
+```
+mfa-code=§0000§
+```
+
+---
+
 ## Request smuggling
 
 ### Exploiting HTTP request smuggling to bypass front-end security controls, CL.TE vulnerability
