@@ -331,6 +331,24 @@ Add to the CSRF PoC page to drop the Referer header:
 
 ---
 
+### CSRF with broken Referer validation
+
+**Methodology:** The server accepts any Referer that *contains* the expected domain anywhere. In the CSRF PoC, use `history.pushState()` to put the target domain in the exploit page's query string so it leaks into the Referer, and add a `Referrer-Policy: unsafe-url` header so the browser sends the full URL.
+
+**Payload(s):**
+
+In the PoC JavaScript (put target domain in the query string):
+```
+history.pushState("", "", "/?YOUR-LAB-ID.web-security-academy.net")
+```
+
+Add to the exploit server "Head" section so the full URL is sent:
+```
+Referrer-Policy: unsafe-url
+```
+
+---
+
 ## OAuth authentication
 
 ### OAuth account hijacking via redirect_uri
