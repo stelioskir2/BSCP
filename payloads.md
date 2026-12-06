@@ -38,6 +38,17 @@ filename=/etc/passwd
 
 ---
 
+### File path traversal, traversal sequences stripped with superfluous URL-decode
+
+**Methodology:** The server URL-decodes twice, so double-encode the traversal sequence (`%252f` → `%2f` → `/`).
+
+**Payload(s):**
+```
+..%252f..%252f..%252fetc/passwd
+```
+
+---
+
 ## DOM-based XSS
 
 ### DOM XSS using web messages
