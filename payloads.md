@@ -326,3 +326,16 @@ Delete carlos:
 ```
 
 ---
+
+## Web cache poisoning
+
+### Web cache poisoning via an unkeyed query parameter
+
+**Methodology:** The `utm_content` query parameter is reflected but unkeyed (not part of the cache key), found via Param Miner. Inject an XSS payload through it and replay until the response is cached, poisoning the home page for all users.
+
+**Payload(s):**
+```
+GET /?utm_content='/><script>alert(1)</script>
+```
+
+---
