@@ -207,3 +207,18 @@ sub = administrator
 ```
 
 ---
+
+## CSRF
+
+### CSRF where Referer validation depends on header being present
+
+**Methodology:** The server validates the `Referer` only when it's present — if the header is missing, the request is accepted. Host a normal CSRF PoC and suppress the Referer with a `no-referrer` meta tag.
+
+**Payload(s):**
+
+Add to the CSRF PoC page to drop the Referer header:
+```
+<meta name="referrer" content="no-referrer">
+```
+
+---
