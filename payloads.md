@@ -477,3 +477,18 @@ GET /admin/delete?csrf=QCT5OmPeAAPnyTKyETt29LszLL7CbPop&username=carlos
 ```
 
 ---
+
+## Business logic vulnerabilities
+
+### Authentication bypass via flawed state machine
+
+**Methodology:** After `POST /login` the app expects a `GET /role-selector` step to set your role; skipping it leaves the role at its default (`administrator`). With intercept on, forward the login request but drop the `GET /role-selector` request, then browse to the home page — you now have admin access.
+
+**Payload(s):**
+
+No payload — logic flaw. Key move: drop this request after logging in:
+```
+GET /role-selector
+```
+
+---
