@@ -648,6 +648,22 @@ Then replace the session cookie with the output and URL-encode the whole cookie.
 
 ---
 
+### Exploiting Ruby deserialization using a documented gadget chain
+
+**Methodology:** The session cookie is a marshaled Ruby object. Use the documented "Universal Deserialisation Gadget for Ruby 2.x-3.x" by vakzz (devcraft.io) to build an RCE payload, then Base64 + URL-encode it into the cookie.
+
+**Payload(s):**
+
+No payload shown on the lab page — grab the gadget-chain script from devcraft.io and modify it:
+- Change the executed command from `id` to `rm /home/carlos/morale.txt`
+- Replace the final two lines with:
+```
+puts Base64.encode64(payload)
+```
+Run it, put the Base64 output in the session cookie, then URL-encode the cookie.
+
+---
+
 ## Information disclosure
 
 ### Information disclosure in version control history
