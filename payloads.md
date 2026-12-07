@@ -163,6 +163,17 @@ filename=/etc/passwd
 
 ---
 
+### File path traversal, validation of file extension with null byte bypass
+
+**Methodology:** The app requires the filename to end in an allowed extension; a null byte terminates the string so the real path is read while `.png` satisfies the check.
+
+**Payload(s):**
+```
+../../../etc/passwd%00.png
+```
+
+---
+
 ## DOM-based XSS
 
 ### DOM XSS using web messages
