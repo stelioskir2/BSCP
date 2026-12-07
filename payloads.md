@@ -662,6 +662,19 @@ very-long-string@dontwannacry.com.YOUR-EMAIL-ID.web-security-academy.net
 
 ---
 
+### Weak isolation on dual-use endpoint
+
+**Methodology:** The change-password endpoint skips the current-password check when the `current-password` parameter is absent, and it changes whichever user the `username` parameter names. Drop `current-password` and set `username=administrator` to take over the admin account.
+
+**Payload(s):**
+
+In `POST /my-account/change-password` (remove `current-password`, set target):
+```
+username=administrator&new-password-1=PWN&new-password-2=PWN
+```
+
+---
+
 ## Cross-site scripting (XSS)
 
 ### Reflected XSS protected by very strict CSP, with dangling markup attack
