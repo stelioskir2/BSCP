@@ -817,6 +817,17 @@ product?productId=1&storeId="></select><img%20src=1%20onerror=alert(1)>
 
 ---
 
+### Reflected DOM XSS
+
+**Methodology:** The search string is reflected in a JSON response that `searchResults.js` passes to `eval()`. Quotes are escaped but backslashes aren't, so a `\"` cancels the escaping and breaks out of the JSON string; close with `}//` to truncate the object.
+
+**Payload(s):**
+```
+\"-alert(1)}//
+```
+
+---
+
 ## Server-side template injection
 
 ### Basic server-side template injection (code context)
