@@ -526,3 +526,16 @@ GET /role-selector
 ```
 
 ---
+
+### Inconsistent handling of exceptional input
+
+**Methodology:** The server truncates emails to 255 chars *after* validating the domain. Register with a long email where `@dontwannacry.com` ends exactly at char 255, with your real mail server as a trailing subdomain so you still receive the confirmation.
+
+**Payload(s):**
+
+Pad `very-long-string` so the `m` of `@dontwannacry.com` is char 255:
+```
+very-long-string@dontwannacry.com.YOUR-EMAIL-ID.web-security-academy.net
+```
+
+---
